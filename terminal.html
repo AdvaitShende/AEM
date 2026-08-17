@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AEM</title>
+
+    <link
+        rel="stylesheet"
+        href="terminal.css"
+    >
+
+</head>
+
+
+<body>
+
+<!-- AEM = Ariskon Enigma Machine -->
+
+<h1>AEM</h1>
+
+
+<!-- ======================= -->
+<!-- MESSAGE INPUT -->
+<!-- ======================= -->
+
+<textarea
+    id="message"
+    placeholder="Enter"
+></textarea>
+
+<br><br>
+
+
+<!-- ======================= -->
+<!-- CIPHER SETTINGS -->
+<!-- ======================= -->
+
+<div class="pinSettings">
+
+    <div class="cipherBoxes">
+
+        <input
+            class="cipherBox"
+            id="c1"
+            maxlength="1"
+            size="1"
+        >
+
+        <input
+            class="cipherBox"
+            id="c2"
+            maxlength="1"
+            size="1"
+        >
+
+        <input
+            class="cipherBox"
+            id="c3"
+            maxlength="1"
+            size="1"
+        >
+
+        <input
+            class="cipherBox"
+            id="c4"
+            maxlength="1"
+            size="1"
+        >
+
+        <input
+            class="cipherBox"
+            id="c5"
+            maxlength="1"
+            size="1"
+        >
+
+        <input
+            class="cipherBox"
+            id="c6"
+            maxlength="1"
+            size="1"
+        >
+
+    </div>
+
+
+    <button
+        id="randomPinButton"
+        type="button"
+        onclick="generateRandomPin()"
+    >
+        RAN
+    </button>
+
+
+    <button
+        id="copyPinButton"
+        type="button"
+        onclick="copyPin()"
+    >
+        ⧉
+    </button>
+
+</div>
+
+
+<br>
+
+
+<!-- ======================= -->
+<!-- SHIFT SETTINGS -->
+<!-- ======================= -->
+
+<div class="shiftSettings">
+
+    <input
+        id="caesarShift"
+        class="shiftBox"
+        maxlength="2"
+        size="2"
+    >
+
+    <input
+        id="keyboardShift"
+        class="shiftBox"
+        maxlength="2"
+        size="2"
+    >
+
+</div>
+
+
+<br>
+
+
+<!-- ======================= -->
+<!-- STATUS -->
+<!-- ======================= -->
+
+<p id="status">
+    STATUS: READY
+</p>
+
+
+<br>
+
+
+<!-- ======================= -->
+<!-- MODE -->
+<!-- ======================= -->
+
+<select id="mode">
+
+    <option value="encode">
+        EN
+    </option>
+
+    <option value="decode">
+        DE
+    </option>
+
+</select>
+
+
+<button onclick="runAEM()">
+    Execute
+</button>
+
+
+<pre id="output"></pre>
+
+
+<!-- ======================= -->
+<!-- VERSION BUTTON -->
+<!-- ======================= -->
+
+<div id="versionPanel">
+
+    <div id="adminButton">
+        Version 1.12.8
+    </div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- VERSION HISTORY -->
+<!-- ======================= -->
+
+<div
+    id="versionHistory"
+    class="hidden"
+>
+
+    <div id="versionHistoryBox">
+
+        <h2>VERSIONS</h2>
+
+
+        <!-- 1.3.1 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.3.1
+                </strong>
+
+                <p>
+                    First stable release.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.5.2 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.5.2
+                </strong>
+
+                <p>
+                    Initial encryption framework.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.7.3 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.7.3
+                </strong>
+
+                <p>
+                    Major interface restructuring.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.8.6 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.8.6
+                </strong>
+
+                <p>
+                    Processing improvements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.10.8 SECRET ADMIN -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                id="secretVersionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.10.8
+                </strong>
+
+                <p>
+                    Security architecture update.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.11.4 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.11.4
+                </strong>
+
+                <p>
+                    System optimization.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 1.12.8 -->
+
+        <div class="versionEntry">
+
+            <button
+                class="versionLogo"
+                type="button"
+            >
+                ◇
+            </button>
+
+            <div>
+
+                <strong>
+                    Version 1.12.8
+                </strong>
+
+                <p>
+                    Current production release.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            onclick="closeVersionHistory()"
+        >
+            BACK
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- ADMIN LOGIN -->
+<!-- ======================= -->
+
+<div
+    id="adminLogin"
+    class="hidden"
+>
+
+    <div id="adminLoginBox">
+
+        <h2>
+            ADMIN ACCESS
+        </h2>
+
+
+        <div id="passwordContainer">
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="PASSWORD"
+            >
+
+
+            <button
+                id="showPassword"
+                type="button"
+                onclick="togglePassword()"
+            >
+                ⊙
+            </button>
+
+        </div>
+
+
+        <br><br>
+
+
+        <button onclick="loginAdmin()">
+            ENTER
+        </button>
+
+
+        <button onclick="closeAdminLogin()">
+            CANCEL
+        </button>
+
+
+        <p id="adminStatus"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- ADMIN PANEL -->
+<!-- ======================= -->
+
+<div
+    id="adminPanel"
+    class="hidden"
+>
+
+    <div id="adminPanelBox">
+
+        <h2>
+            ADMIN MODE
+        </h2>
+
+
+        <div class="adminInfo">
+
+            <p>
+                VERSION&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.12.8
+            </p>
+
+            <p>
+                MODE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ONLINE
+            </p>
+
+        </div>
+
+
+        <br>
+
+
+        <div class="adminButtons">
+    <button onclick="openAvPins()">AV PINS</button>
+    <button onclick="openUsers()">USERS</button>
+    <button onclick="closeAdminPanel()">CLOSE</button>
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================= -->
+<!-- AV PINS -->
+<!-- ======================= -->
+
+<div
+    id="avPinsPanel"
+    class="hidden"
+>
+
+    <div id="avPinsBox">
+
+        <h2>
+            UNAVAILABLE PINS
+        </h2>
+
+
+        <div id="blockPinInput">
+
+            <input
+                type="text"
+                id="pinToBlock"
+                placeholder="abcdef-g.h"
+            >
+
+
+            <button
+                id="blockPinButton"
+                onclick="blockTypedPin()"
+            >
+                BLOCK
+            </button>
+
+        </div>
+
+
+        <br>
+
+
+        <p>
+            BLOCKED PINS
+        </p>
+
+
+        <div id="blockedPinsList"></div>
+
+
+        <br>
+
+
+        <button onclick="closeAvPins()">
+            BACK
+        </button>
+
+    </div>
+
+</div>
+
+<!-- USERS PANEL -->
+<div id="usersPanel" class="hidden">
+
+    <div id="usersBox">
+
+        <h2>USERS</h2>
+
+        <!-- Add User Button -->
+        <button id="addUserButton" onclick="openAddUser()">
+            ADD USER
+        </button>
+
+        <br><br>
+
+        <!-- User List -->
+        <div id="usersTable">
+
+            <div class="userHeader">
+                <div>EDIT</div>
+                <div>REAL NAME</div>
+                <div>USERNAME</div>
+                <div>PWD</div>
+                <div>STATUS</div>
+            </div>
+
+            <div id="userList"></div>
+
+        </div>
+
+        <br>
+
+        <button onclick="closeUsers()">BACK</button>
+
+    </div>
+
+</div>
+
+<!-- ======================= -->
+<!-- ADD / EDIT USER PANEL -->
+<!-- ======================= -->
+
+<div id="addUserPanel" class="hidden">
+
+    <div id="addUserBox">
+
+        <h2 id="userFormTitle">
+            ADD USER
+        </h2>
+
+        <p id="newUsername">
+            USERNAME: u1
+        </p>
+
+        <br>
+
+        <label>
+            REAL NAME
+        </label>
+
+        <br>
+
+        <input
+            type="text"
+            id="newUserRealName"
+            placeholder="REAL NAME"
+        >
+
+        <br><br>
+
+        <label>
+            PASSWORD
+        </label>
+
+        <br>
+
+        <div id="userPasswordContainer">
+
+            <input
+                type="password"
+                id="newUserPassword"
+                placeholder="PASSWORD"
+            >
+
+            <button
+                id="showUserPassword"
+                type="button"
+                onclick="toggleUserPassword()"
+            >
+                SHOW
+            </button>
+
+        </div>
+
+        <br><br>
+
+        <button
+            id="saveUserButton"
+            onclick="saveUser()"
+        >
+            SAVE USER
+        </button>
+
+        <button onclick="closeAddUser()">
+            CANCEL
+        </button>
+
+        <p id="userAddStatus"></p>
+
+    </div>
+
+</div>
+
+<!-- ======================= -->
+<!-- JAVASCRIPT -->
+<!-- ======================= -->
+
+<script src="terminal.js"></script>
+
+</body>
+
+</html>

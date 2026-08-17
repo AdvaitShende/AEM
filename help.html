@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Help</title>
+
+    <link
+        rel="stylesheet"
+        href="help.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="helpPage">
+
+        <h1>Help</h1>
+
+        <p>
+            If you reached this page, the address you entered
+            may not be available.
+        </p>
+
+       <p>
+    Please check the
+    <span
+        class="keyword"
+        onclick="openLogin()"
+    >
+        connection
+    </span>
+    and try again.
+</p>
+
+        <div class="helpMessage">
+
+            <p>
+    If you continue to experience problems,
+    please review the information on
+    <span class="pageLink">this page</span>.
+</p>
+
+        </div>
+
+        <button
+    id="helpBackButton"
+    type="button"
+    onclick="goBackTo404()"
+>
+    BACK
+</button>
+
+    </div>
+
+<!-- LOGIN POPUP -->
+
+<div id="loginPopup" class="hidden">
+
+    <div id="loginBox">
+
+        <h1>ACCESS</h1>
+
+        <p class="loginSubtitle">
+            Enter your credentials to continue.
+        </p>
+
+
+        <label for="username">
+            USERNAME
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            autocomplete="off"
+        >
+
+
+        <label for="password">
+            PASSWORD
+        </label>
+
+        <div class="passwordContainer">
+
+            <input
+                type="password"
+                id="password"
+            >
+
+            <button
+                id="showPassword"
+                type="button"
+                onclick="togglePassword()"
+            >
+                SHOW
+            </button>
+
+        </div>
+
+        <button
+    type="button"
+    id="forgotPasswordButton"
+>
+    Forgot password?
+</button>
+
+
+        <button
+            id="enterButton"
+            onclick="loginUser()"
+        >
+            Sign In
+        </button>
+
+        <div class="ssoDivider">
+    <span>OR</span>
+</div>
+
+<button
+    type="button"
+    class="ssoButton googleButton"
+>
+    <span class="ssoIcon">G</span>
+    <span>Continue with Google</span>
+</button>
+
+<button
+    type="button"
+    class="ssoButton cleverButton"
+>
+    <span class="ssoIcon">C</span>
+    <span>Continue with Clever</span>
+</button>
+
+<button
+    type="button"
+    id="backButton"
+    onclick="closeLogin()"
+>
+    BACK
+</button>
+
+        <p id="loginStatus"></p>
+
+    </div>
+
+</div>
+
+<script src="help.js"></script>
+
+</body>
+
+</html>

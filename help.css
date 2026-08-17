@@ -1,0 +1,417 @@
+body {
+    margin: 0;
+
+    background-color: white;
+    color: #222;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.helpPage {
+    width: 600px;
+    max-width: 90%;
+
+    margin: 100px auto;
+
+    text-align: left;
+}
+
+
+h1 {
+    font-size: 36px;
+
+    font-weight: 400;
+
+    margin-bottom: 25px;
+}
+
+
+p {
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    color: #444;
+}
+
+
+.helpMessage {
+    margin-top: 35px;
+
+    padding: 20px;
+
+    border: 1px solid #ddd;
+
+    background-color: #fafafa;
+}
+
+.keyword {
+    color: #444;
+    cursor: pointer;
+}
+
+.keyword:hover {
+    text-decoration: underline;
+}
+
+/* ======================= */
+/* LOGIN POPUP */
+/* ======================= */
+
+.hidden {
+    display: none;
+}
+
+
+#loginPopup {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+#loginPopup.hidden {
+    display: none;
+}
+
+
+#loginBox {
+    width: 350px;
+
+    padding: 35px;
+
+    background-color: white;
+
+    border: 1px solid #ccc;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+    text-align: center;
+}
+
+
+#loginBox h1 {
+    margin: 0;
+
+    font-size: 30px;
+
+    font-weight: 400;
+
+    letter-spacing: 3px;
+
+    color: #222;
+}
+
+
+.loginSubtitle {
+    margin-top: 10px;
+    margin-bottom: 30px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+
+#loginBox label {
+    display: block;
+
+    text-align: left;
+
+    margin-top: 18px;
+    margin-bottom: 6px;
+
+    font-size: 12px;
+
+    color: #555;
+
+    letter-spacing: 1px;
+}
+
+
+#loginBox > input {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    height: 38px;
+
+    padding: 8px 10px;
+
+    background-color: white;
+
+    color: #222;
+
+    border: 1px solid #aaa;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 15px;
+}
+
+
+#loginBox input:focus {
+    outline: none;
+
+    border-color: #1677ff;
+}
+
+
+/* PASSWORD */
+
+.passwordContainer {
+    display: flex;
+
+    width: 100%;
+}
+
+
+.passwordContainer input {
+    box-sizing: border-box;
+
+    flex: 1;
+
+    height: 38px;
+
+    padding: 8px 10px;
+
+    background-color: white;
+
+    color: #222;
+
+    border: 1px solid #aaa;
+
+    border-right: none;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 15px;
+}
+
+
+.passwordContainer input:focus {
+    outline: none;
+
+    border-color: #1677ff;
+}
+
+
+#showPassword {
+    width: 65px;
+
+    height: 38px;
+
+    background-color: white;
+
+    color: #555;
+
+    border: 1px solid #aaa;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+#showPassword:hover {
+    background-color: #f5f5f5;
+}
+
+
+/* ENTER BUTTON */
+
+#enterButton {
+    width: 100%;
+
+    height: 40px;
+
+    margin-top: 30px;
+
+    background-color: #1677ff;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+#enterButton:hover {
+    background-color: #0d65df;
+}
+
+
+/* LOGIN STATUS */
+
+#loginStatus {
+    min-height: 18px;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+}
+
+/* ======================= */
+/* SSO BUTTONS */
+/* ======================= */
+
+.ssoDivider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 22px 0 15px;
+
+    color: #999;
+    font-size: 11px;
+}
+
+.ssoDivider::before,
+.ssoDivider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background-color: #ddd;
+}
+
+.ssoButton {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 40px;
+
+    margin-top: 10px;
+
+    background-color: white;
+
+    color: #333;
+
+    border: 1px solid #aaa;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    transition: background-color 0.15s;
+}
+
+.ssoButton:hover {
+    background-color: #f5f5f5;
+}
+
+.ssoIcon {
+    position: absolute;
+
+    left: 12px;
+
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+.googleButton .ssoIcon {
+    color: #4285f4;
+}
+
+.cleverButton .ssoIcon {
+    color: #f58220;
+}
+
+/* ======================= */
+/* FORGOT PASSWORD */
+/* ======================= */
+
+#forgotPasswordButton {
+    display: block;
+
+    margin-top: 12px;
+    margin-left: auto;
+    margin-right: 0;
+
+    background: none;
+    border: none;
+
+    color: #1677ff;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+#forgotPasswordButton:hover {
+    text-decoration: underline;
+}
+
+.pageLink {
+    color: #0066cc;
+    cursor: pointer;
+}
+
+.pageLink:hover {
+    text-decoration: underline;
+}
+
+#backButton {
+    margin-top: 20px;
+    padding: 7px 20px;
+    font-size: 14px;
+}
+
+#helpBackButton {
+    margin-top: 25px;
+    padding: 7px 20px;
+    font-size: 14px;
+}
+
+/* ======================= */
+/* TERMINAL LOADING BAR */
+/* ======================= */
+
+#terminalLoadingBar {
+    width: 100px;
+    height: 12px;
+
+    border: 2px solid #168000;
+
+    margin: 25px auto 10px auto;
+
+    background-color: white;
+
+    box-sizing: content-box;
+}
+
+#terminalLoadingFill {
+    width: 0px;
+    height: 12px;
+
+    background-color: #168000;
+}

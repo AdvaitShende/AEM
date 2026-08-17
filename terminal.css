@@ -1,0 +1,865 @@
+/* AEM = Ariskon Enigma Machine */
+/* Main interface theme */
+
+body {
+    background-color: black;
+    color: white;
+    font-family: "Courier New", monospace;
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    color: white;
+    font-size: 50px;
+    letter-spacing: 5px;
+}
+
+/* Message input */
+textarea {
+    width: 70%;
+    height: 150px;
+    background-color: #111;
+    color: white;
+    border: 2px solid white;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    padding: 10px;
+}
+
+/* Cipher boxes */
+input {
+    width: 30px;
+    height: 30px;
+    background-color: #111;
+    color: white;
+    border: 2px solid white;
+    text-align: center;
+    font-size: 20px;
+    font-family: "Courier New", monospace;
+}
+
+/* Caesar shift and keyboard substitution shift boxes */
+.shiftSettings {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.pinSettings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.cipherBoxes {
+    display: flex;
+    gap: 0;
+}
+
+#randomPinButton,
+#copyPinButton {
+    height: 30px;
+    padding: 3px 8px;
+    font-size: 13px;
+}
+
+#copyPinButton {
+    font-size: 18px;
+    padding: 1px 7px;
+}
+
+.shiftBox {
+    width: 35px;
+    text-align: center;
+}
+
+/* Buttons */
+button {
+    background-color: black;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 25px;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #003300;
+}
+
+/* Output text */
+#output {
+    width: 70%;
+    min-height: 150px;
+    margin: 20px auto;
+    padding: 10px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    font-size: 18px;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+#mode {
+    background-color: black;
+    color: white;
+    border: 2px solid white;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    padding: 5px;
+}
+
+.invalid {
+    color: red;
+    border-color: red;
+}
+
+/* ======================= */
+/* VERSION / ADMIN PANEL */
+/* ======================= */
+
+#versionPanel {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    text-align: center;
+}
+
+#adminButton {
+    width: 91px;
+    padding: 5px;
+    border: 2px solid #555;
+    color: #777;
+    background-color: transparent;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+#adminButton:hover {
+    border-color: #888;
+    color: #999;
+}
+
+
+/* ======================= */
+/* ADMIN LOGIN */
+/* ======================= */
+
+.hidden {
+    display: none;
+}
+
+#adminLogin {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#adminLogin.hidden {
+    display: none;
+}
+
+#adminLoginBox {
+    background-color: #111;
+    border: 2px solid white;
+    padding: 30px;
+    text-align: center;
+}
+
+#adminLoginBox h2 {
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+#adminPassword {
+    width: 180px;
+    height: 30px;
+    background-color: black;
+    color: white;
+    border: 2px solid white;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+}
+
+#passwordContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#showPassword {
+    width: 40px;
+    height: 30px;
+    padding: 0;
+    margin-left: 5px;
+    font-size: 16px;
+    border: 2px solid white;
+}
+
+#showPassword:hover {
+    background-color: #003300;
+}
+
+#adminStatus {
+    color: red;
+    font-size: 14px;
+}
+
+/* ======================= */
+/* ADMIN PANEL */
+/* ======================= */
+
+#adminPanel,
+#avPinsPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#adminPanel.hidden,
+#avPinsPanel.hidden {
+    display: none;
+}
+
+#adminPanelBox,
+#avPinsBox {
+    width: 400px;
+    background-color: #111;
+    border: 2px solid white;
+    padding: 30px;
+    text-align: center;
+}
+
+#adminPanelBox h2,
+#avPinsBox h2 {
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+#blockPinInput {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#pinToBlock {
+    width: 150px;
+    height: 28px;
+    background-color: black;
+    color: white;
+    border: 2px solid white;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+}
+
+#blockPinButton {
+    border-color: red;
+    color: red;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+#blockPinButton:hover {
+    background-color: #330000;
+}
+
+#avPinsBox > p {
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 2px;
+}
+
+.adminInfo {
+    text-align: left;
+    margin: 20px auto;
+    width: 250px;
+}
+
+.adminInfo p {
+    font-size: 14px;
+}
+
+.adminButtons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+#blockedPinsList {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: left;
+}
+
+.blockedPin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    border-bottom: 1px solid #333;
+}
+
+.blockedPin button {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+#adminButton {
+    user-select: none;
+}
+
+/* ======================= */
+/* VERSION HISTORY */
+/* ======================= */
+
+#versionHistory {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#versionHistory.hidden {
+    display: none;
+}
+
+#versionHistoryBox {
+    width: 450px;
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    background-color: #111;
+
+    border: 2px solid white;
+
+    padding: 30px;
+
+    text-align: left;
+}
+
+#versionHistoryBox h2 {
+    text-align: center;
+
+    font-size: 24px;
+
+    letter-spacing: 3px;
+
+    margin-top: 0;
+}
+
+.versionEntry {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #333;
+}
+
+.versionLogo {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0;
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    cursor: default;
+}
+
+.versionLogo:hover {
+    background: transparent;
+}
+
+.versionEntry strong {
+    font-size: 16px;
+}
+
+.versionEntry p {
+    margin: 5px 0 0 0;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+#secretVersionLogo {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0;
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    cursor: default;
+}
+
+#secretVersionLogo:hover {
+    background: transparent;
+}
+
+/* ======================= */
+/* USERS PANEL */
+/* ======================= */
+
+#usersPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#usersPanel.hidden {
+    display: none;
+}
+
+#usersBox {
+    width: 750px;
+    max-width: 90%;
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    background-color: #111;
+
+    border: 2px solid white;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+#usersBox h2 {
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+
+/* ======================= */
+/* ADD USER BUTTON */
+/* ======================= */
+
+#addUserButton {
+    margin-bottom: 20px;
+
+    padding: 8px 20px;
+
+    font-size: 15px;
+}
+
+
+/* ======================= */
+/* USER TABLE */
+/* ======================= */
+
+#usersTable {
+    width: 100%;
+
+    margin-top: 10px;
+
+    border: 1px solid #555;
+
+    text-align: center;
+}
+
+
+/* Header */
+
+.userHeader,
+.userRow {
+    display: grid;
+
+    grid-template-columns:
+        55px
+        1fr
+        100px
+        150px
+        100px;
+
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+
+/* Header */
+
+.userHeader {
+    padding: 10px;
+
+    border-bottom: 2px solid #555;
+
+    color: #777;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* User rows */
+
+.userRow {
+    padding: 8px 10px;
+
+    border-bottom: 1px solid #333;
+
+    font-size: 14px;
+}
+
+
+/* REAL NAME COLUMN */
+
+.userHeader > div:nth-child(2) {
+    text-align: left;
+    padding-left: 45px;
+}
+
+.userRow > div:nth-child(2) {
+    text-align: left;
+    padding-left: 45px !important;
+}
+
+
+/* Username column */
+
+.userHeader > div:nth-child(3),
+.userRow > div:nth-child(3) {
+    text-align: center;
+}
+
+
+/* Password column */
+
+.userHeader > div:nth-child(4),
+.userRow > div:nth-child(4) {
+    text-align: center;
+}
+
+
+/* Status column */
+
+.userHeader > div:nth-child(5),
+.userRow > label:nth-child(5) {
+    text-align: center;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Real name */
+
+.userRow > div:nth-child(2) {
+    text-align: left;
+    padding-left: 5px;
+}
+
+
+/* Username */
+
+.userRow > div:nth-child(3) {
+    text-align: center;
+}
+
+
+/* Password */
+
+.userRow > div:nth-child(4) {
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+}
+
+
+/* Status */
+
+.userRow > label:nth-child(5) {
+    margin: auto;
+}
+
+
+/* ======================= */
+/* EDIT BUTTON */
+/* ======================= */
+
+.editUserButton {
+    background: none;
+
+    border: none;
+
+    color: white;
+
+    padding: 2px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.editUserButton:hover {
+    background: none;
+
+    color: #aaa;
+}
+
+
+/* ======================= */
+/* ACTIVE / INACTIVE SWITCH */
+/* ======================= */
+
+.userSwitch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 42px;
+    height: 22px;
+}
+
+.userSwitch input {
+    opacity: 0;
+
+    width: 0;
+    height: 0;
+}
+
+.userSlider {
+    position: absolute;
+
+    cursor: pointer;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: #333;
+
+    border: 1px solid #777;
+
+    border-radius: 22px;
+
+    transition: 0.2s;
+}
+
+.userSlider::before {
+    position: absolute;
+
+    content: "";
+
+    height: 16px;
+    width: 16px;
+
+    left: 2px;
+    bottom: 2px;
+
+    background-color: white;
+
+    border-radius: 50%;
+
+    transition: 0.2s;
+}
+
+.userSwitch input:checked + .userSlider {
+    background-color: #003300;
+
+    border-color: lime;
+}
+
+.userSwitch input:checked + .userSlider::before {
+    transform: translateX(20px);
+}
+
+
+/* ======================= */
+/* ADD / EDIT USER PANEL */
+/* ======================= */
+
+#addUserPanel {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+#addUserPanel.hidden {
+    display: none;
+}
+
+#addUserBox {
+    width: 400px;
+
+    background-color: #111;
+
+    border: 2px solid white;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+#addUserBox h2 {
+    font-size: 24px;
+
+    letter-spacing: 3px;
+}
+
+#newUsername {
+    color: #aaa;
+
+    font-size: 16px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ======================= */
+/* USER INPUTS */
+/* ======================= */
+
+#newUserRealName,
+#newUserPassword {
+    width: 200px;
+
+    height: 30px;
+
+    background-color: black;
+
+    color: white;
+
+    border: 2px solid white;
+
+    text-align: center;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 15px;
+
+    box-sizing: border-box;
+}
+
+
+/* ======================= */
+/* PASSWORD CONTAINER */
+/* ======================= */
+
+#userPasswordContainer {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+/* Password input */
+
+#userPasswordContainer #newUserPassword {
+    width: 200px;
+}
+
+
+/* Show / Hide button */
+
+#showUserPassword {
+    width: 65px;
+
+    height: 30px;
+
+    padding: 0;
+
+    font-size: 11px;
+}
+
+
+/* ======================= */
+/* SAVE BUTTON */
+/* ======================= */
+
+#saveUserButton {
+    margin-top: 5px;
+
+    padding: 8px 18px;
+
+    font-size: 14px;
+}
+
+
+/* ======================= */
+/* USER STATUS */
+/* ======================= */
+
+#userAddStatus {
+    font-size: 13px;
+}
+
+
+/* ======================= */
+/* NO USERS */
+/* ======================= */
+
+.noUsers {
+    padding: 20px;
+
+    color: #777;
+
+    font-size: 13px;
+}
